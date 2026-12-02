@@ -1,0 +1,222 @@
+:root {
+  --walnut-dark: #1a110a;
+  --walnut: #2e1d11;
+  --walnut-light: #4a3020;
+  --brass: #c89b4a;
+  --brass-dark: #7a5a25;
+  --amber: #ffb347;
+  --cream: #f3e6cc;
+  --charcoal: #181513;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--cream);
+  background: var(--walnut-dark);
+  overflow: hidden;
+  user-select: none;
+}
+
+.cafe {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 28px 28px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 179, 71, 0.18), transparent 60%),
+    repeating-linear-gradient(90deg, #2a1a0f 0 14px, #321f12 14px 29px, #2c1c10 29px 41px),
+    var(--walnut);
+}
+
+.cafe__title {
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--brass);
+  text-shadow: 0 0 12px rgba(255, 179, 71, 0.4);
+  margin-bottom: 14px;
+}
+
+.cafe__table {
+  flex: 1;
+  width: 100%;
+  max-width: 1300px;
+  display: grid;
+  grid-template-columns: 1fr 200px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+/* ---------- Turntable (top-down) ---------- */
+.turntable {
+  position: relative;
+  aspect-ratio: 1 / 0.92;
+  max-height: 100%;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--walnut-light), var(--walnut-dark));
+  border: 2px solid var(--brass-dark);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platter {
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #3a342d, #121110);
+  border: 4px solid var(--brass);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+}
+
+.vinyl {
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, #0b0b0b 0 2px, #151515 2px 4px),
+    #0b0b0b;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.05);
+}
+
+.vinyl__label {
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--amber), var(--brass-dark));
+  display: grid;
+  place-items: center;
+}
+
+.vinyl__spindle {
+  width: 8%;
+  min-width: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d9d2c3;
+}
+
+.tonearm-base {
+  position: absolute;
+  top: 8%;
+  right: 7%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brass), var(--brass-dark));
+  border: 2px solid #2a1a0f;
+}
+
+.tonearm {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 8px;
+  height: 150px;
+  background: linear-gradient(90deg, #d9d2c3, #8d867a);
+  border-radius: 4px;
+  transform-origin: top center;
+  transform: rotate(25deg);
+}
+
+.deck-info {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.deck-info__title {
+  font-size: 0.95rem;
+  color: var(--cream);
+}
+
+.deck-info__artist {
+  font-size: 0.8rem;
+  color: var(--brass);
+}
+
+/* ---------- Mixer ---------- */
+.mixer {
+  display: flex;
+  justify-content: center;
+}
+
+.mixer__plate {
+  width: 100%;
+  padding: 18px 14px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #2b2724, var(--charcoal));
+  border: 2px solid var(--brass-dark);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mixer__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--brass);
+}
+
+.mixer__slot {
+  position: relative;
+  background: #050505;
+  border-radius: 6px;
+  border: 1px solid #3a342d;
+}
+
+.mixer__slot--vertical {
+  width: 12px;
+  height: 160px;
+}
+
+.mixer__slot--horizontal {
+  width: 150px;
+  height: 12px;
+}
+
+.mixer__knob {
+  position: absolute;
+  background: linear-gradient(145deg, var(--brass), var(--brass-dark));
+  border: 1px solid #2a1a0f;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.mixer__slot--vertical .mixer__knob {
+  width: 34px;
+  height: 18px;
+  left: -12px;
+  top: 20%;
+}
+
+.mixer__slot--horizontal .mixer__knob {
+  width: 18px;
+  height: 34px;
+  top: -12px;
+  left: calc(50% - 9px);
+}

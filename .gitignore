@@ -1,0 +1,14 @@
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
+
+# CafeLatte: never commit personal music, secrets, or local databases
+*.mp3
+*.flac
+*.wav
+.env
+*.sqlite
+*.db
